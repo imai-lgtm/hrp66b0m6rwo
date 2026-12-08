@@ -46,7 +46,7 @@ for (const k of [...Object.keys(FOODS), 'gold', 'hatoppy']) img(foodSrc(k));
 img('img/item/box.webp');
 for (const pose of ['cheer', 'joy', 'peace', 'surprise', 'wave', 'basket']) img(`img/hatoppy/${pose}.webp`);
 const itemById = (id) => ITEMS.find((x) => x.id === id);
-const itemsHTML = (list) => list.map((x) => { const it = itemById(x.id || x); return `<img src="${it.img}" alt="">${it.name}`; }).join('・');
+const itemsHTML = (list) => list.map((x, i, all) => { const it = itemById(x.id || x); return `<span class="it"><img src="${it.img}" alt="">${it.name}${i < all.length - 1 ? '・' : ''}</span>`; }).join('');
 
 // 食材ごとの粒の色
 const COLOR = {
@@ -220,7 +220,7 @@ const chosen = new Set();
 function renderPicks() {
   $('item-picks').innerHTML = ITEMS.map((it) => {
     const n = meta.items[it.id] || 0;
-    return `<button class="pick${chosen.has(it.id) ? ' on' : ''}" data-item="${it.id}" ${n ? '' : 'disabled'}><img src="${it.img}" alt=""><small>${it.name.replace(/^(はとっぴー)(の?)(.+)$/, '$1$2<br>$3')}</small><span class="n">${n}</span></button>`;
+    return `<button class="pick${chosen.has(it.id) ? ' on' : ''}" data-item="${it.id}" ${n ? '' : 'disabled'}><img src="${it.img}" alt=""><small>${it.name.replace(/^(はとっぴー)(の?)(.+)$/, '<span>$1$2</span><br><span>$3</span>')}</small><span class="n">${n}</span></button>`;
   }).join('');
 }
 $('item-picks').addEventListener('click', (ev) => {
@@ -365,8 +365,8 @@ function layoutBoard() {
   const w = area.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
   const h = area.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
   const { cols, rows } = game.config;
-  const border = 22;
-  T = Math.floor(Math.min((w - border * 2 - 4) / cols, (h - border * 2 - 4) / rows, 78));
+  const border = parseFloat(getComputedStyle(canvas.parentElement).borderLeftWidth) || 16;
+  T = Math.floor(Math.min((w - border * 2 - 2) / cols, (h - border * 2 - 2) / rows, 80));
   T = Math.max(T, 28);
   const dpr = Math.min(window.devicePixelRatio || 1, 3);
   canvas.style.width = `${T * cols}px`;
@@ -473,7 +473,7 @@ function drawTile(t, x, y, s, sel, pulse, hintOn) {
     else if (t.sp) { ctx.lineWidth = 3; ctx.strokeStyle = t.sp === 'gold' ? `rgba(230,170,0,${0.5 + pulse * 0.5})` : `rgba(0,161,150,${0.5 + pulse * 0.5})`; ctx.stroke(); }
   }
   const im = img(t.box ? 'img/item/box.webp' : foodSrc(t.kind));
-  const iw = t.box ? T * 0.98 : T * 0.8 * s * (t.sp ? 0.95 + pulse * 0.08 : 1);
+  const iw = t.box ? T * 0.98 : T * 0.86 * s * (t.sp ? 0.95 + pulse * 0.08 : 1);
   if (im.complete && im.naturalWidth) ctx.drawImage(im, x - iw / 2, y - iw / 2, iw, iw);
 }
 function draw(now) {
@@ -988,7 +988,7 @@ function showResult() {
       setTimeout(() => {
         $('r-lv').textContent = meta.lv;
         const badge = $('r-lv').parentElement;
-        badge.classList.remove('pop'); void badge.offsetWidth; badge.classList.add('pop');
+        badge.classList.remove('lv-pop'); void badge.offsetWidth; badge.classList.add('lv-pop');
         bar.style.transition = 'none';
         bar.style.width = '0%';
         void bar.offsetWidth;

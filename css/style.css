@@ -47,6 +47,7 @@ b { font-weight: 900; }
 .btn-l { height: 70px; border-width: 0 35px; font-size: 25px; min-width: 250px; padding-bottom: 7px; }
 .btn-m { height: 56px; border-width: 0 28px; font-size: 18px; padding-bottom: 5px; }
 .btn-s { height: 46px; border-width: 0 23px; font-size: 15px; padding-bottom: 4px; }
+.btn-s.tight { font-size: min(15px, 3.7vw); letter-spacing: -.02em; white-space: nowrap; }
 .btn.wide { display: flex; width: 100%; margin: 7px 0; }
 .btn.danger { color: #8a5a55; }
 .btn-text { background: none; border: 0; color: var(--teal-dark); font-weight: 800; font-size: 15px; padding: 10px; text-decoration: underline; }
@@ -94,18 +95,18 @@ b { font-weight: 900; }
 
 /* ---------- お店の中（ホーム） ---------- */
 .status { position: relative; z-index: 3; padding: 8px 8px 0 12px; }
-.st-plate { display: flex; align-items: center; gap: 8px; height: 66px; border-style: solid; border-width: 0 33px; border-image: url(../img/ui/plate.webp) 0 45 fill / 0 33px stretch; padding-bottom: 3px; }
+.st-plate { display: flex; align-items: center; gap: 8px; height: 68px; border-style: solid; border-width: 0 33px; border-image: url(../img/ui/plate.webp) 0 45 fill / 0 33px stretch; padding: 3px 0 4px; }
 .st-badge { position: relative; flex: none; width: 70px; height: 56px; margin-left: -30px; background: url(../img/ui/badge.webp) center / contain no-repeat; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1; color: var(--line); filter: drop-shadow(0 2px 2px rgba(0, 0, 0, .15)); }
 .st-badge span { font-size: 9.5px; font-weight: 900; margin-top: 2px; }
 .st-badge b { font-size: 21px; }
 .st-badge.small { width: 58px; height: 46px; margin: 0; }
 .st-badge.small b { font-size: 17px; }
-.st-badge.pop { animation: badgePop .7s cubic-bezier(.2, 1.6, .4, 1); }
+.st-badge.lv-pop { animation: badgePop .7s cubic-bezier(.2, 1.6, .4, 1); }
 @keyframes badgePop { 40% { transform: scale(1.5) rotate(-8deg); } }
 .st-exp { flex: 1; min-width: 0; }
-.st-exp-label { font-size: 11px; font-weight: 900; color: #8a6248; }
-.st-exp .gauge { margin: 1px 0; height: 18px; }
-.st-next { font-size: 11px; font-weight: 800; color: var(--teal-dark); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.st-exp-label { font-size: 11px; line-height: 1.15; font-weight: 900; color: #8a6248; }
+.st-exp .gauge { margin: 2px 0; height: 16px; }
+.st-next { font-size: 11px; line-height: 1.2; font-weight: 800; color: var(--teal-dark); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .st-next b { color: var(--red); }
 .st-medal { flex: none; display: flex; align-items: center; gap: 2px; margin-right: -14px; background: #fff3c6; border: 3px solid #e3b23c; border-radius: 999px; padding: 1px 10px 1px 2px; }
 .st-medal img { width: 28px; height: 28px; }
@@ -153,7 +154,9 @@ b { font-weight: 900; }
 .btn-play-sub { font-size: 13px; -webkit-text-stroke: 4px #005d57; margin-top: 2px; }
 .btn-play:not(:disabled) { animation: breathe 1.8s ease-in-out infinite; }
 .dock-row { display: flex; gap: 8px; align-items: center; }
-.dock-row .btn { flex: 1; min-width: 0; }
+.dock-row .btn { flex: 1; min-width: 0; gap: 2px; letter-spacing: .02em; font-size: min(18px, 4.3vw); }
+.dock-row #btn-checkin { flex: 1.18; }
+.dock-row .btn img { width: 1.7em; height: 1.7em; }
 
 /* ---------- 売り場のくわしい説明 ---------- */
 .shop-card { width: min(100%, 360px); padding: 30px 18px 14px; text-align: center; }
@@ -210,8 +213,9 @@ b { font-weight: 900; }
 .item-picks { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
 .pick { position: relative; background: #fff; border: 3px solid #ead6c0; border-radius: 14px; padding: 4px 2px 3px; display: flex; flex-direction: column; align-items: center; gap: 1px; transition: transform .1s; }
 .pick img { width: 40px; height: 40px; object-fit: contain; }
-.pick small { font-size: 10px; font-weight: 800; line-height: 1.15; color: #6b5040; min-height: 2.3em; display: flex; align-items: center; text-align: center; }
+.pick small { flex-direction: column; justify-content: center; font-size: 10px; letter-spacing: -.02em; font-weight: 800; line-height: 1.15; color: #6b5040; min-height: 2.3em; display: flex; align-items: center; text-align: center; }
 .pick .n { position: absolute; right: -5px; top: -7px; min-width: 22px; height: 22px; border-radius: 11px; background: var(--red); color: #fff; font-size: 12px; font-weight: 900; display: flex; align-items: center; justify-content: center; border: 2px solid #fff; }
+.pick small span { white-space: nowrap; }
 .pick.on { border-color: var(--teal); background: #e3faf5; transform: translateY(-2px); box-shadow: 0 4px 0 var(--teal-dark); }
 .pick.on::after { content: '使う'; position: absolute; left: 50%; bottom: -9px; transform: translateX(-50%); background: var(--teal); color: #fff; font-size: 10px; font-weight: 900; border-radius: 99px; padding: 0 6px; }
 .pick:disabled { opacity: .4; }
@@ -224,7 +228,8 @@ b { font-weight: 900; }
 .menu-hatoppy { position: absolute; right: -10px; top: -64px; width: 84px; transform: rotate(8deg); filter: drop-shadow(0 4px 4px rgba(0, 0, 0, .15)); }
 
 /* ---------- パズル ---------- */
-#play { padding: 8px 8px calc(8px + var(--safe-b)); gap: 6px; }
+#play { padding: 8px 4px calc(8px + var(--safe-b)); gap: 6px; }
+#play .play-side { margin-left: 4px; margin-right: 4px; }
 .play-bg { position: absolute; inset: 0; background: url(../img/play_bg.webp) center / cover no-repeat; transition: filter .4s; }
 #play.sale-time .play-bg { filter: saturate(1.35) brightness(1.06); }
 .play-side { position: relative; z-index: 2; margin-top: max(4px, 2.5vh); }
@@ -258,9 +263,9 @@ b { font-weight: 900; }
 .sale { position: absolute; left: 50%; top: -11px; transform: translateX(-50%) rotate(-3deg); background: var(--red); color: #fff; font-style: normal; font-size: 11px; font-weight: 900; padding: 1px 8px 2px; border-radius: 999px; border: 2.5px solid var(--line); white-space: nowrap; animation: salePulse .45s ease-in-out infinite alternate; z-index: 2; line-height: 1.3; }
 @keyframes salePulse { to { transform: translateX(-50%) rotate(2deg) scale(1.08); } }
 .board-area { position: relative; z-index: 1; flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; padding-bottom: 74px; }
-.tray { position: relative; border-style: solid; border-width: 22px; border-image: url(../img/tray.webp) 60 fill / 22px stretch; filter: drop-shadow(0 8px 10px rgba(80, 50, 20, .25)); transition: filter .3s; will-change: transform; }
+.tray { position: relative; border-style: solid; border-width: 16px; border-image: url(../img/tray.webp) 60 fill / 16px stretch; filter: drop-shadow(0 8px 10px rgba(80, 50, 20, .25)); transition: filter .3s; will-change: transform; }
 .tray.sale-on { filter: drop-shadow(0 0 16px rgba(255, 210, 60, .95)) drop-shadow(0 8px 10px rgba(80, 50, 20, .25)); }
-.tray.busy::after { content: ''; position: absolute; inset: -22px; border-radius: 30px; box-shadow: 0 0 0 4px rgba(255, 210, 60, .8); animation: busyGlow .4s ease-in-out infinite alternate; pointer-events: none; }
+.tray.busy::after { content: ''; position: absolute; inset: -16px; border-radius: 30px; box-shadow: 0 0 0 4px rgba(255, 210, 60, .8); animation: busyGlow .4s ease-in-out infinite alternate; pointer-events: none; }
 @keyframes busyGlow { to { box-shadow: 0 0 0 7px rgba(255, 210, 60, .35); } }
 #board { display: block; touch-action: none; }
 .combo { position: absolute; right: 4px; top: 0; z-index: 6; display: flex; flex-direction: column; align-items: center; pointer-events: none; transform-origin: right top; }
@@ -382,6 +387,7 @@ b { font-weight: 900; }
 .ci-reward img { width: 24px; vertical-align: middle; margin-right: 4px; }
 .ci-today { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; font-size: 12px; font-weight: 800; color: #8a6248; }
 .ci-today img { width: 26px; height: 26px; }
+.ci-today .it { display: inline-flex; align-items: center; white-space: nowrap; }
 .ci-today.done { color: #9b8f88; }
 .ci-today small { width: 100%; font-size: 11px; color: var(--teal-dark, #00756d); }
 .btn-demo { position: absolute; left: 8px; top: 8px; z-index: 40; background: rgba(255, 255, 255, .88); border: 2px solid #b8a99f; color: #6d5f57; border-radius: 999px; font-size: 11px; font-weight: 900; padding: 4px 10px; }
@@ -473,9 +479,11 @@ b { font-weight: 900; }
   .board-area { padding-bottom: 62px; }
   .menu-sel .menu-dish { width: 76px; }
   .menu-list { max-height: 26vh; }
-  .st-plate { height: 58px; }
+  .st-plate { height: 62px; padding: 2px 0 3px; }
+  .st-exp .gauge { height: 14px; margin: 1px 0; }
   .st-chips { margin-top: 3px; }
   .dock { gap: 6px; }
+  .dock-row .btn { font-size: min(15.5px, 4.3vw); }
 }
 @media (orientation: landscape) and (max-height: 520px) {
   .app { max-width: none; }
@@ -619,3 +627,19 @@ b { font-weight: 900; }
 .levelup.kinen b { color: #1f5f8a; }
 .seg-month { display: grid; grid-template-columns: repeat(6, 1fr); }
 .seg-month button { font-size: 13px; padding: 6px 2px; }
+
+/* ---------- 幅のせまいスマホ（360前後） ---------- */
+@media (max-width: 374px) {
+  .st-medal { padding-right: 8px; }
+  .st-medal img { width: 24px; height: 24px; }
+  .st-medal b { font-size: 15px; }
+  .st-next { font-size: 10.5px; letter-spacing: -.02em; }
+}
+@media (max-width: 400px) {
+  .x-item { gap: 6px; padding: 8px 6px; }
+  .x-item > img { width: 46px; }
+  .x-item b { font-size: 15px; white-space: nowrap; }
+  .x-item small { font-size: 11px; }
+  .x-item .btn { font-size: 14px; border-width: 0 16px; gap: 3px; letter-spacing: 0; }
+  .x-item .btn img { width: 1.6em; height: 1.6em; }
+}
