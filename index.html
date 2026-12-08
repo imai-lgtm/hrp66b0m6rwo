@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#7fd0c8">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>はとっぴーと めぐる！おかいものTOWN（デモ）</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@700&text=TOWN&display=block" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app" class="app">
+
+  <!-- タイトル -->
+  <section id="title" class="screen">
+    <div class="kv"></div>
+    <div class="title-logo">
+      <svg class="logo-svg" viewBox="0 0 400 272" role="img" aria-label="はとっぴーと めぐる！ おかいものTOWN">
+        <defs><path id="logo-arc" d="M 30 80 Q 200 -4 370 80"/></defs>
+        <g class="ls-sub"><text><textPath href="#logo-arc" startOffset="50%">はとっぴーと めぐる！</textPath></text></g>
+        <g class="ls-main">
+          <text class="ls-out l1" x="200" y="152">おかいもの</text><text class="ls-out l2" x="200" y="254">TOWN</text>
+          <text class="ls-in l1" x="200" y="152">おかいもの</text><text class="ls-in l2" x="200" y="254">TOWN</text>
+        </g>
+      </svg>
+    </div>
+    <img class="title-hatoppy" src="img/hatoppy/wave.webp" alt="はとっぴー">
+    <div class="title-bottom">
+      <button id="btn-start" class="btn btn-teal btn-l">遊ぶ</button>
+      <button id="btn-howto-title" class="btn btn-cream btn-s">遊び方</button>
+      <p class="demo-note">提案用デモ版</p>
+    </div>
+  </section>
+
+  <!-- お店の中（ホーム） -->
+  <section id="town" class="screen" hidden>
+    <header class="status">
+      <div class="st-plate">
+        <div class="st-badge"><span>Lv</span><b id="st-lv">1</b></div>
+        <div class="st-exp">
+          <div class="st-exp-label">お買い物レベル</div>
+          <div class="gauge"><b id="st-exp-bar"></b></div>
+          <div class="st-next" id="st-next">次のレベルまで あと 120</div>
+        </div>
+        <div class="st-medal"><img src="img/item/medal.webp" alt="メダル"><b id="st-medal">0</b></div>
+      </div>
+      <div class="st-chips">
+        <span class="chip"><b id="t-day">1</b>日目</span>
+        <span class="chip" id="t-streak-chip"><b id="t-streak">0</b>日連続</span>
+        <span class="chip plays">今日 <span class="dots" id="t-plays"></span></span>
+      </div>
+    </header>
+    <div class="map-area">
+      <div class="map" id="map">
+        <div class="map-img"></div>
+        <div id="shop-signs"></div>
+      </div>
+      <img class="map-hatoppy" id="map-hatoppy" src="img/hatoppy/basket.webp" alt="はとっぴー">
+      <div class="bubble" id="map-bubble" hidden></div>
+      <button class="wallet-btn" id="btn-wallet" aria-label="お財布"><img src="img/ui/wallet.webp" alt=""><b id="wallet-n" hidden>0</b></button>
+    </div>
+    <div class="dock">
+      <button id="btn-play" class="btn btn-teal btn-l btn-play">
+        <span class="btn-play-main">お買い物スタート</span>
+        <span class="btn-play-sub" id="plays-left">今日の残り 2回</span>
+      </button>
+      <div class="dock-row">
+        <button id="btn-exchange" class="btn btn-yellow btn-m"><img src="img/item/coupon.webp" alt="">特典交換</button>
+        <button id="btn-checkin" class="btn btn-red btn-m"><img src="img/item/pop.webp" alt="">チェックイン</button>
+        <button id="btn-howto" class="btn-round" aria-label="遊び方"><span>？</span></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 売り場のくわしい説明 -->
+  <section id="shop" class="screen screen-modal" hidden>
+    <div class="panel shop-card">
+      <div class="ribbon"><span id="sh-name">野菜売り場</span></div>
+      <div class="sh-stars" id="sh-stars"></div>
+      <div class="sh-lvname" id="sh-lvname"></div>
+      <div class="gauge sh-gauge"><b id="sh-bar"></b></div>
+      <p class="sh-next" id="sh-next"></p>
+      <div class="sub-head">この売り場から届く食材</div>
+      <div class="sh-foods" id="sh-foods"></div>
+      <div class="sub-head">★が増えると、もらえるもの</div>
+      <ol class="sh-ladder" id="sh-ladder"></ol>
+      <p class="fine">完成したメニューの材料が届くと、その売り場の★が育ちます。クーポンはお財布に入ります（見本）。</p>
+      <button class="btn btn-cream btn-s js-back">閉じる</button>
+    </div>
+  </section>
+
+  <!-- メニューを選ぶ -->
+  <section id="menu" class="screen screen-modal" hidden>
+    <div class="panel menu-card">
+      <div class="ribbon"><span>メニューを選ぶ</span></div>
+      <div class="menu-sel">
+        <img class="menu-dish" id="menu-dish" src="" alt="">
+        <div class="menu-sel-text">
+          <div class="menu-name" id="menu-name"></div>
+          <div class="need-list small" id="menu-need"></div>
+          <div class="menu-tag" id="menu-tag"></div>
+        </div>
+      </div>
+      <div class="menu-list" id="menu-list"></div>
+      <div class="sub-head">アイテムを使う <small>（タップで選ぶ）</small></div>
+      <div class="item-picks" id="item-picks"></div>
+      <div class="menu-bonus" id="menu-bonus"></div>
+      <button id="btn-go" class="btn btn-teal btn-l">スタート</button>
+      <button id="btn-menu-back" class="btn-text js-back">戻る</button>
+      <img class="menu-hatoppy" src="img/hatoppy/basket.webp" alt="">
+    </div>
+  </section>
+
+  <!-- パズル -->
+  <section id="play" class="screen" hidden>
+    <div class="play-bg"></div>
+    <div class="play-side">
+      <div class="hud">
+        <div class="recipe panel" id="recipe">
+          <img class="recipe-dish" id="recipe-dish" src="" alt="">
+          <div class="recipe-body">
+            <div class="recipe-name" id="recipe-name"></div>
+            <div class="need-list small" id="recipe-need"></div>
+          </div>
+        </div>
+        <div class="hud-row">
+          <div class="timer"><div class="timer-bar" id="timer-bar"></div><img src="img/item/clock.webp" alt=""><b id="timer-text">40</b></div>
+          <div class="score"><span>得点</span><b id="score">0</b><i class="sale" id="sale" hidden>タイムセール 得点2倍</i></div>
+        </div>
+      </div>
+    </div>
+    <div class="board-area" id="board-area">
+      <div class="tray" id="tray">
+        <canvas id="board"></canvas>
+      </div>
+      <div class="combo" id="combo" hidden><b id="combo-n">2</b><span>連鎖</span><i class="combo-time"><i id="combo-bar"></i></i></div>
+    </div>
+    <button class="skill" id="skill" aria-label="はとっぴーのスキル">
+      <span class="skill-ring" id="skill-ring"></span>
+      <img src="img/food/hatoppy.webp" alt="">
+      <span class="skill-tag" id="skill-tag">スキル</span>
+    </button>
+    <img class="play-hatoppy" id="play-hatoppy" src="img/hatoppy/cheer.webp" alt="">
+    <div class="banner" id="banner" hidden></div>
+  </section>
+
+  <!-- 結果 -->
+  <section id="result" class="screen screen-modal" hidden>
+    <div class="panel result-card">
+      <div class="ribbon"><span>お疲れさま！</span></div>
+      <div class="result-score"><span>得点</span><b id="r-score">0</b><em id="r-best" hidden>自己ベスト！</em></div>
+      <div class="result-dishes" id="r-dishes"></div>
+      <div class="result-stats" id="r-stats"></div>
+      <div class="r-exp">
+        <div class="st-badge small"><span>Lv</span><b id="r-lv">1</b></div>
+        <div class="r-exp-body">
+          <div class="r-exp-top"><span>経験値 <b id="r-exp">+0</b></span><span id="r-next"></span></div>
+          <div class="gauge"><b id="r-exp-bar"></b></div>
+        </div>
+      </div>
+      <div class="r-ups" id="r-ups"></div>
+      <div class="result-medal">
+        <img src="img/item/medal.webp" alt="">
+        <div><b>メダル <span id="r-medal">+0</span></b><small id="r-rate"></small></div>
+      </div>
+      <div class="sub-head">売り場に届けた食材</div>
+      <div class="result-shops" id="r-shops"></div>
+      <div class="result-ranking" id="r-ranking"></div>
+      <button id="btn-result-ok" class="btn btn-teal btn-l">お店に戻る</button>
+    </div>
+  </section>
+
+  <!-- とくてん交換 -->
+  <section id="exchange" class="screen screen-modal" hidden>
+    <div class="panel list-card">
+      <div class="ribbon"><span>特典交換</span></div>
+      <div class="have"><img src="img/item/medal.webp" alt="">持っているメダル <b id="x-medal">0</b></div>
+      <div class="x-items" id="x-items"></div>
+      <button class="x-wallet" id="x-wallet"><img id="x-wallet-img" src="img/ui/wallet.webp" alt=""><span>もらった特典は<b>お財布</b>に入ります<small id="x-wallet-n"></small></span><em>開く</em></button>
+      <p class="fine">※ すべて見本です。内容・枚数は平和堂さまとご相談のうえ決めます。</p>
+      <button class="btn btn-teal btn-m js-back">お店に戻る</button>
+    </div>
+  </section>
+
+  <!-- お財布（もらった特典をしまっておく） -->
+  <section id="wallet" class="screen screen-modal" hidden>
+    <div class="wallet-stage" id="wallet-stage">
+      <div class="wl-title">お財布</div>
+      <div class="wl-cards" id="wl-cards"></div>
+      <p class="wl-empty" id="wl-empty" hidden>まだ特典が入っていません。<br>売り場を育てたり、メダルと交換したりすると、ここに入ります。</p>
+      <img class="wl-img" id="wl-img" src="img/ui/wallet.webp" alt="">
+      <div class="wl-detail" id="wl-detail" hidden>
+        <div class="wl-big" id="wl-big"></div>
+        <button class="btn btn-red btn-m" id="wl-use">レジで使う（見本）</button>
+        <button class="btn-text" id="wl-put">お財布に戻す</button>
+      </div>
+      <button class="btn btn-cream btn-s" id="wl-close">お財布を閉じる</button>
+    </div>
+  </section>
+
+  <!-- お店でチェックイン -->
+  <section id="checkin" class="screen screen-modal" hidden>
+    <div class="panel list-card">
+      <div class="ribbon"><span>お店でチェックイン</span></div>
+      <div class="ci-block">
+        <img class="ci-img" src="img/item/pop.webp" alt="">
+        <div>
+          <p>お店の<b>POPのコード</b>を読み取ると…</p>
+          <p class="ci-reward"><img src="img/item/gift.webp" alt="">今日だけ使える<b>チケット</b>（もう1回遊べる）<br><img src="img/item/spark.webp" alt="">アイテムが<b>2個</b>もらえる</p>
+          <div class="ci-today" id="ci-today-1"></div>
+        </div>
+      </div>
+      <button id="btn-ci-scan" class="btn btn-red btn-m"><img src="img/item/phone.webp" alt="">コードを読み取る</button>
+      <div class="ci-block">
+        <img class="ci-img" src="img/item/receipt.webp" alt="">
+        <div>
+          <p>平和堂の<b>レシート</b>を撮影すると…</p>
+          <p class="ci-reward"><img src="img/item/spark.webp" alt="">アイテムが<b>1個</b>もらえる</p>
+          <div class="ci-today" id="ci-today-2"></div>
+        </div>
+      </div>
+      <button id="btn-ci-receipt" class="btn btn-yellow btn-m"><img src="img/item/receipt.webp" alt="">レシートを撮影する</button>
+      <p class="fine">※ どちらも1日1回。撮影した写真はスマホの中だけで確認し、どこにも送りません。本番では店頭の二次元コードや位置情報と連動します。</p>
+      <button class="btn-text js-back">お店に戻る</button>
+    </div>
+  </section>
+
+  <!-- あそびかた -->
+  <section id="howto" class="screen howto" hidden>
+    <header class="howto-head">
+      <div class="ribbon"><span>遊び方</span></div>
+      <button class="btn-round js-back" aria-label="閉じる"><span>×</span></button>
+    </header>
+    <div class="howto-scroll" id="howto-scroll">
+      <article class="hw">
+        <h2><i>1</i>同じ食材をなぞってつなごう</h2>
+        <div class="hw-demo hw-trace">
+          <div class="mini" id="hw-mini1"></div>
+          <img class="hand" src="img/ui/hand.webp" alt="">
+        </div>
+        <p><b>3つ以上</b>つなぐと消えて、かごに入ります。ななめにもつなげます。<br>指を前のマスに戻すと、取り消しできます。</p>
+      </article>
+      <article class="hw">
+        <h2><i>2</i>メニューの材料を集めよう</h2>
+        <div class="hw-demo hw-recipe">
+          <div class="panel hw-card"><img src="img/dish/curry.webp" alt=""><div><b>カレーライス</b><div class="need-list small"><span class="need"><img src="img/food/carrot.webp" alt=""><b class="hw-count">3/5</b></span><span class="need done"><img src="img/food/onion.webp" alt=""><b>5/5</b></span><span class="need"><img src="img/food/potato.webp" alt=""><b>2/5</b></span></div></div></div>
+        </div>
+        <p>遊ぶ前に、作るメニューを選びます。材料がすべてそろうと<b>メニュー完成！</b>時間が少しのびて、<b>タイムセール</b>（得点2倍）が始まります。<br>完成すると、同じなかまの次のメニューに進みます。</p>
+      </article>
+      <article class="hw">
+        <h2><i>3</i>長くつないで大きくねらおう</h2>
+        <div class="hw-demo hw-long">
+          <div class="hw-row"><img src="img/food/carrot.webp" alt=""><img src="img/food/carrot.webp" alt=""><img src="img/food/carrot.webp" alt=""><img src="img/food/carrot.webp" alt=""><img src="img/food/carrot.webp" alt=""><img src="img/food/carrot.webp" alt=""><img src="img/food/carrot.webp" alt=""></div>
+          <div class="hw-arrow">7つ で</div>
+          <img class="hw-big" src="img/food/hatoppy.webp" alt="">
+        </div>
+        <p>長くつなぐほど得点アップ。<b>7つ以上</b>つなぐと<b>はとっぴーパネル</b>ができます。<br>はとっぴーパネルを入れてつなぐと、同じ食材が盤面から<b>まとめて</b>集まります。</p>
+      </article>
+      <article class="hw">
+        <h2><i>4</i>「連鎖」と「落ちコン」</h2>
+        <div class="hw-demo hw-cascade">
+          <div class="mini" id="hw-mini2"></div>
+          <div class="hw-flash">2連鎖！</div>
+        </div>
+        <p>消してから<b>約2秒以内</b>に次をつなぐと<b>連鎖</b>が続き、得点がぐんぐん増えます。残り時間は、連鎖の数字の下のバーでわかります。<br>落ちてきた食材が、同じ食材と縦・横に<b>6つ以上</b>くっつくと自動で消えます。これが<b>おちコン</b>で、れんさも伸びます。</p>
+      </article>
+      <article class="hw">
+        <h2><i>5</i>はとっぴーのスキル</h2>
+        <div class="hw-demo hw-skill">
+          <div class="skill demo full"><span class="skill-ring"></span><img src="img/food/hatoppy.webp" alt=""><span class="skill-tag">タップ！</span></div>
+          <img class="hand tap" src="img/ui/hand_tap.webp" alt="">
+        </div>
+        <p>食材を集めるとゲージがたまります。<b>満タンでタップ</b>すると、はとっぴーが足りない食材をまとめて集めてくれます。</p>
+      </article>
+      <article class="hw">
+        <h2><i>6</i>アイテムで有利に</h2>
+        <div class="hw-items" id="hw-items"></div>
+        <p>パズルの前に選んで使えます。<b>お店でのチェックイン</b>・<b>レシートの読み取り</b>・<b>レベルアップ</b>でもらえます。</p>
+      </article>
+      <article class="hw">
+        <h2><i>7</i>レベルアップと売り場の成長</h2>
+        <div class="hw-grow">
+          <div class="hw-step"><div class="st-badge small"><span>Lv</span><b>5</b></div><p>遊ぶと経験値がたまって<b>レベルアップ</b>。アイテムとメダルがもらえます。</p></div>
+          <div class="hw-step"><div class="hw-stars">★★★</div><p>集めた食材は<b>売り場に届きます</b>。★が増えると売り場がにぎやかになり、<b>クーポン（見本）</b>がもらえます。</p></div>
+          <div class="hw-step"><img src="img/item/gift.webp" alt=""><p>レベルが上がると売り場がオープンして、<b>作れるメニューが増えます</b>。Lv3でおなべ、Lv6でおすし、Lv10でパン、Lv15でおやつ！</p></div>
+        </div>
+      </article>
+      <article class="hw">
+        <h2><i>8</i>毎日遊ぼう</h2>
+        <ul class="hw-list">
+          <li><img src="img/item/basket.webp" alt=""><span>パズルは<b>1日2回</b>遊べます</span></li>
+          <li><img src="img/item/pop.webp" alt=""><span>お店でチェックインすると、今日だけ使える<b>チケット</b>で<b>もう1回</b>（最大3回）遊べて、<b>アイテム2個</b>ももらえます</span></li>
+          <li><img src="img/item/medal.webp" alt=""><span>毎日続けて遊ぶと、もらえるメダルが増えます（最大<b>1.5倍</b>）</span></li>
+          <li><img src="img/item/coupon.webp" alt=""><span>メダルは<b>特典</b>（見本）と交換できます</span></li>
+        </ul>
+      </article>
+      <article class="hw goal">
+        <h2><i>★</i>目指せ！</h2>
+        <ul class="hw-list">
+          <li><img src="img/hatoppy/joy.webp" alt=""><span><b>レシピ帳</b>のメニューを全部作って、<b>★3つ</b>に育てよう</span></li>
+          <li><img src="img/item/gift.webp" alt=""><span>6つの売り場を全部オープンして、お店を<b>大人気の売り場</b>にしよう</span></li>
+          <li><img src="img/item/spark.webp" alt=""><span><b>自己ベスト</b>の更新と、<b>店舗対抗で1位</b>を目指そう</span></li>
+        </ul>
+      </article>
+      <button class="btn btn-teal btn-l js-back hw-close">わかった！</button>
+    </div>
+  </section>
+
+  <!-- デモ操作（説明する人用） -->
+  <button id="btn-demo" class="btn-demo" hidden>デモ操作</button>
+  <section id="demo" class="screen screen-modal" hidden>
+    <div class="panel list-card">
+      <div class="ribbon"><span>デモ操作</span></div>
+      <button class="btn btn-cream btn-s wide" data-demo="nextday">次の日へ進む</button>
+      <div class="sub-head">月（月替わりの限定メニューが変わる）</div>
+      <div class="seg seg-month" id="seg-month"><button data-month="1">1月</button><button data-month="2">2月</button><button data-month="3">3月</button><button data-month="4">4月</button><button data-month="5">5月</button><button data-month="6">6月</button><button data-month="7">7月</button><button data-month="8">8月</button><button data-month="9">9月</button><button data-month="10">10月</button><button data-month="11">11月</button><button data-month="12">12月</button></div>
+      <button class="btn btn-cream btn-s wide" data-demo="lvup">レベルを1上げる（解放を試す）</button>
+      <button class="btn btn-cream btn-s wide" data-demo="star3">メニューを全部★3にする（金の★を試す）</button>
+      <button class="btn btn-cream btn-s wide" data-demo="moreplay">もう1回遊べるようにする</button>
+      <button class="btn btn-cream btn-s wide" data-demo="items">アイテムを1個ずつ増やす</button>
+      <button class="btn btn-cream btn-s wide" data-demo="medals">メダルを500枚増やす</button>
+      <button class="btn btn-cream btn-s wide danger" data-demo="reset">最初から（データを消す）</button>
+      <button class="btn-text js-back">閉じる</button>
+    </div>
+  </section>
+
+  <canvas id="fxc" class="fxc"></canvas>
+  <!-- カメラで読み取る（チェックイン・レシート） -->
+  <div class="scanner" id="scanner" hidden>
+    <div class="sc-view">
+      <video id="sc-video" playsinline muted></video>
+      <img id="sc-shot" alt="" hidden>
+      <div class="sc-frame" id="sc-frame"><i class="sc-line"></i></div>
+      <p class="sc-guide" id="sc-guide"></p>
+    </div>
+    <div class="sc-bar">
+      <p class="sc-msg" id="sc-msg"></p>
+      <div class="sc-prog" id="sc-prog" hidden><b id="sc-prog-bar"></b></div>
+      <button class="sc-shutter" id="sc-shutter" aria-label="撮影する"></button>
+      <div class="sc-sub">
+        <label class="sc-link" id="sc-file-label">写真から選ぶ<input type="file" id="sc-file" accept="image/*" hidden></label>
+        <button class="sc-link" id="sc-demo">レシートなしで試す（デモ）</button>
+        <button class="sc-link" id="sc-close">やめる</button>
+      </div>
+    </div>
+  </div>
+  <div id="fx" class="fx"></div>
+  <button id="btn-sound" class="btn-sound" aria-label="音">音 オン</button>
+</div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
